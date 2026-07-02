@@ -1,0 +1,17 @@
+{
+  "name": "confluent",
+  "owner": {
+    "name": "Richard Dale Umayan",
+    "email": "richarddale@umayan.com"
+  },
+  "description": "Confluence-ready codebase documentation for Claude Code.",
+  "plugins": [
+    {
+      "name": "confluent",
+      "source": ".",
+      "description": "Generate bare-HTML, no-CSS documentation of a codebase that pastes cleanly into Confluence.",
+      "category": "documentation",
+      "keywords": ["confluence", "documentation", "docs", "html"]
+    }
+  ]
+}

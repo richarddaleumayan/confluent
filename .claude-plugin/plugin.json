@@ -1,0 +1,12 @@
+{
+  "name": "confluent",
+  "description": "Generate Confluence-ready, bare-HTML (no CSS) documentation of a codebase that pastes cleanly into a Confluence page.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Richard Dale Umayan",
+    "email": "richarddale@umayan.com"
+  },
+  "homepage": "https://github.com/richarddaleumayan/confluent",
+  "repository": "https://github.com/richarddaleumayan/confluent",
+  "license": "MIT"
+}
