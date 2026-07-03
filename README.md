@@ -151,6 +151,33 @@ contents of `prompts/copilot/confluence-docs.prompt.md`.
 
 ---
 
+## Versioned docs history
+
+Every run writes a new, comparable version into a **`confluent-docs/`** folder at your
+project root — so you can document today, change code, run it again, and get a fresh
+version with a summary of *what changed*, instead of overwriting the last one.
+
+```
+confluent-docs/
+├── README.md         what this folder is + how to regenerate
+├── manifest.json     ledger: latest version + the git ref each was built from
+├── history.md        human changelog, newest first
+├── latest.html       convenience copy of the newest version
+└── versions/
+    ├── v1-2026-07-03-f0e1d2c.html      # version · date · git short-sha
+    └── v2-2026-07-05-a1b2c3d.html
+```
+
+On each run the skill reads `manifest.json`, finds the git commit the previous version
+was generated from, runs `git diff` from that commit to now, and records a bullet
+summary of the changes in `history.md` (e.g. *"Added billing module, new /reports
+endpoint"*). Each HTML version ends with a footer like
+*"confluent-docs v2 — generated 2026-07-05 · commit a1b2c3d"*.
+
+Commit `confluent-docs/` alongside your code and the documentation history travels
+with the repo. In a non-git project it still versions by date, just without the
+change summaries.
+
 ## Pasting into Confluence
 
 1. Run the command; the assistant returns a single ` ```html ` block — copy it.

@@ -55,9 +55,30 @@ Prefer tables and short paragraphs. Do not paste large source files; describe th
 HTML-escaped; plain-text headings (Confluence makes its own anchors/TOC); external
 links via `<a href>`, avoid intra-page `#anchor` links.
 
-## Step 4 — Deliver copy-paste ready
+## Step 4 — Save a versioned copy to `confluent-docs/`
+Keep a running history at the repo root so each run adds a new, comparable version
+instead of overwriting the last. Before printing the result:
+1. If `confluent-docs/manifest.json` exists, read the latest version `N` and its
+   recorded `gitRef`. Otherwise this is v1 — create `confluent-docs/versions/`.
+2. Stamp the run: `date +%Y-%m-%d`; in a git repo, `git rev-parse --short HEAD`
+   (append `-dirty` if `git status --porcelain` is non-empty). Non-git → ref `nogit`.
+3. Summarize changes: v1 → "Initial documentation."; v>1 in git → from
+   `git log --oneline <prevRef>..HEAD` and `git diff --stat <prevRef>..HEAD`, a short
+   bullet list (or "No code changes since v<N>."); non-git → "Changes not tracked".
+4. Write the full HTML to `confluent-docs/versions/v<N+1>-<date>-<ref>.html` and copy
+   it to `confluent-docs/latest.html`. End the HTML body with:
+   `<hr><p><em>confluent-docs v<N+1> — generated <date> · commit <ref></em></p>`.
+5. Prepend a `## v<N+1> — <date> · commit <ref>` entry (with the change bullets and
+   the file path) to `confluent-docs/history.md`, and append the new record
+   `{version,date,gitRef,file}` to `confluent-docs/manifest.json` (bump `latest`). On
+   the first run also write `confluent-docs/README.md` explaining the folder.
+
+Leave committing `confluent-docs/` to the user (mention it) unless asked.
+
+## Step 5 — Deliver copy-paste ready
 Output the finished documentation as **one single fenced ```html code block**
-containing only body-level HTML — no commentary inside the block. After the block,
-add a brief note: in Confluence, use the editor's **`+` → HTML macro** (or `/html`)
+containing only body-level HTML (including the version footer) — no commentary inside
+the block. After the block, state the version file you wrote and the one-line change
+summary, then note: in Confluence, use the editor's **`+` → HTML macro** (or `/html`)
 and paste there for guaranteed fidelity, and optionally add a **Table of Contents**
 macro at the top for navigation.
